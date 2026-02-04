@@ -3,7 +3,7 @@
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble-blue?logo=ros)](https://docs.ros.org/en/humble/)
 [![Gazebo](https://img.shields.io/badge/Gazebo-Sim%206-orange?logo=gazebo)](https://gazebosim.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](automated_car/LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 A complete **Ackermann-based autonomous vehicle control architecture** with **Gazebo Sim 6** integration, featuring lane following, obstacle handling, and waypoint navigation.
 
@@ -234,7 +234,7 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for gu
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](automated_car/LICENSE) file for details.
+This project is licensed under the MIT License - see [LICENSE](LICENSE).
 
 ---
 
