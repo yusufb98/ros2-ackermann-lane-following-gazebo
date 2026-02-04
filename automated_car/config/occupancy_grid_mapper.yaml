@@ -1,0 +1,28 @@
+occupancy_grid_mapper:
+  ros__parameters:
+    # Topics
+    scan_topic: /scan
+    map_topic: /map
+
+    # TF
+    map_frame: automated_car/odom
+
+    # Map geometry (fixed-size grid in odom frame)
+    resolution: 0.20
+    width: 200
+    height: 200
+    origin_x: -20.0
+    origin_y: -20.0
+
+    # Range handling
+    max_range: 8.0
+
+    # Probability model (log-odds)
+    p_occ: 0.70
+    p_free: 0.35
+    logodds_min: -5.0
+    logodds_max: 5.0
+
+    # Publishing
+    publish_rate_hz: 5.0
+    publish_unknown_as: -1

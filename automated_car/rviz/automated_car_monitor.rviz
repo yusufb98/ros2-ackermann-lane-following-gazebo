@@ -1,0 +1,79 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: Grid
+      Plane: XY
+      Plane Cell Count: 20
+      Cell Size: 1
+      Color: 160; 160; 160
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: TF
+      Frame Timeout: 15
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+    - Class: rviz_default_plugins/Odometry
+      Enabled: true
+      Name: Odometry
+      Topic: /odom
+      Keep: 100
+      Shape:
+        Type: Arrow
+      Color: 255; 85; 0
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LaserScan
+      Topic: /scan
+      Size (Pixels): 3
+      Style: Points
+      Color: 0; 255; 0
+      Use rainbow: false
+      Queue Size: 5
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: OccupancyGrid
+      Topic: /map
+      Alpha: 0.7
+      Color Scheme: map
+      Draw Behind: true
+      Queue Size: 5
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Camera
+      Topic: /camera/image_raw
+      Queue Size: 2
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Car
+      Topic: /automated_car/markers
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: automated_car/odom
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/SetInitialPose
+    - Class: rviz_default_plugins/SetGoal
+  Value: true
+Views:
+  Current:
+    Class: rviz_default_plugins/Orbit
+    Distance: 10
+    Focal Point:
+      X: 0
+      Y: 0
+      Z: 0
+    Pitch: 0.6
+    Yaw: 0.8
+    Target Frame: automated_car/odom
