@@ -4,7 +4,7 @@
   <name>automated_car</name>
   <version>0.0.0</version>
   <description>Simple ROS 2 Humble learning package for the automated_car workspace</description>
-  <maintainer email="baykanyusuf02@gmail.com">yusufb</maintainer>
+  <maintainer email="baykanyusuf02@gmail.com">Yusuf BAYKAN</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>

@@ -20,7 +20,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='yusufb',
+    maintainer='Yusuf BAYKAN',
     maintainer_email='baykanyusuf02@gmail.com',
     description='Simple ROS 2 Humble learning package for the automated_car workspace',
     license='MIT',

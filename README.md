@@ -1,32 +1,32 @@
-# 🚗 Autonomous Vehicle Control Stack
+# Autonomous Vehicle Control Stack
 
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble-blue?logo=ros)](https://docs.ros.org/en/humble/)
 [![Gazebo](https://img.shields.io/badge/Gazebo-Sim%206-orange?logo=gazebo)](https://gazebosim.org/)
 [![Python](https://img.shields.io/badge/Python-3.10+-green?logo=python)](https://python.org)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](automated_car/LICENSE)
 
-A complete **Ackermann-based autonomous vehicle control architecture** with **Gazebo Sim 6** integration, featuring lane following, obstacle avoidance, and waypoint navigation capabilities.
+A complete **Ackermann-based autonomous vehicle control architecture** with **Gazebo Sim 6** integration, featuring lane following, obstacle handling, and waypoint navigation.
 
-Demo GIF (optional): place `assets/demo.gif` under [assets/](assets/) (see [assets/README.md](assets/README.md)).
+Demo media (optional): place `assets/demo.gif` under [assets/](assets/) (see [assets/README.md](assets/README.md)).
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 |---------|-------------|
-| 🛣️ **Lane Following** | Camera-based lane detection using HSV segmentation with adaptive peak detection |
-| 🚧 **Obstacle Avoidance** | LiDAR-based obstacle detection with automatic lane switching |
-| 📍 **Waypoint Navigation** | YAML-configurable waypoint following with pure pursuit |
-| 🗺️ **Local Mapping** | Real-time `/map` `OccupancyGrid` from `/scan` + TF (odometry-local, not SLAM) |
-| 🔒 **Safety Gate** | Speed/steering limits and emergency stop capability |
-| 🎮 **Mode Manager** | Runtime switchable control modes (lane/lidar/waypoint/teleop) |
-| 🎯 **Ackermann Control** | Proper steering geometry with `ackermann_msgs` interface |
-| 🌍 **Gazebo Sim 6** | Full simulation with sensors, physics, and ROS 2 bridge |
+| **Lane following** | Camera-based lane detection using HSV segmentation with adaptive peak detection |
+| **Obstacle handling** | LiDAR-based obstacle detection with automatic lane switching |
+| **Waypoint navigation** | YAML-configurable waypoint following with pure pursuit |
+| **Local mapping** | Real-time `/map` `OccupancyGrid` from `/scan` + TF (odometry-local, not SLAM) |
+| **Safety gate** | Speed/steering limits and emergency stop capability |
+| **Mode manager** | Runtime switchable control modes (lane/lidar/waypoint/teleop) |
+| **Ackermann control** | Steering geometry via `ackermann_msgs` |
+| **Gazebo Sim 6** | Full simulation with sensors, physics, and ROS 2 bridge |
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -47,7 +47,7 @@ flowchart LR
 
 ---
 
-## 📦 Package Structure
+## Package Structure
 
 ```
 automated-car/
@@ -72,7 +72,7 @@ automated-car/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -96,7 +96,7 @@ colcon build --symlink-install --packages-select \
 source install/setup.bash
 ```
 
-### Run Lane Following Demo
+### Run the lane-following demo
 
 ```bash
 # Terminal 1: Launch simulation with lane following
@@ -107,7 +107,7 @@ ros2 topic echo /lane/desired_lane    # Current lane
 ros2 topic echo /ackermann_cmd        # Control output
 ```
 
-Quick debug (recommended):
+Debug script (optional):
 
 ```bash
 # After building, run the bundled sanity checks
@@ -118,7 +118,7 @@ bash "$(ros2 pkg prefix automated_car)/share/automated_car/scripts/debug_lane_de
 # - /mode_manager/status shows effective=lidar_override
 ```
 
-### Optional: RViz Monitor + `/map` (OccupancyGrid)
+### Optional: RViz monitor + `/map` (OccupancyGrid)
 
 Launch RViz with the project config and enable the mapper node (publishes `/map`).
 
@@ -127,7 +127,7 @@ Launch RViz with the project config and enable the mapper node (publishes `/map`
 ros2 launch automated_car monitor.launch.py enable_mapper:=true
 ```
 
-Quick verification:
+Verification:
 
 ```bash
 ros2 topic echo /map --once
@@ -136,9 +136,9 @@ ros2 topic hz /map
 
 ---
 
-## 🎮 Available Demos
+## Available Demos
 
-### 1. Lane Following (Camera + LiDAR)
+### 1) Lane following (camera + LiDAR)
 
 ```bash
 ros2 launch automated_car_gz demo_lane_sim.launch.py
@@ -146,7 +146,7 @@ ros2 launch automated_car_gz demo_lane_sim.launch.py
 
 The vehicle follows lane markings and automatically switches lanes when obstacles are detected.
 
-### 2. LiDAR Avoidance
+### 2) LiDAR avoidance
 
 ```bash
 ros2 launch automated_car_gz demo_lidar_sim.launch.py
@@ -154,7 +154,7 @@ ros2 launch automated_car_gz demo_lidar_sim.launch.py
 
 Pure LiDAR-based obstacle avoidance with speed reduction.
 
-### 3. Waypoint Navigation
+### 3) Waypoint navigation
 
 ```bash
 ros2 launch automated_car_gz demo_waypoint_sim.launch.py
@@ -164,7 +164,7 @@ Follows predefined waypoints from `config/waypoints_demo.yaml`.
 
 ---
 
-## 📊 Key Topics
+## Key Topics
 
 | Topic | Type | Description |
 |-------|------|-------------|
@@ -178,9 +178,9 @@ Follows predefined waypoints from `config/waypoints_demo.yaml`.
 
 ---
 
-## 🔧 Configuration
+## Configuration
 
-### Lane Follower Parameters
+### Lane follower parameters
 
 ```yaml
 lane_follower:
@@ -190,7 +190,7 @@ lane_follower:
   roi_y_start: 0.45          # Region of interest (bottom 55%)
 ```
 
-### Obstacle Switcher Parameters
+### Obstacle switcher parameters
 
 ```yaml
 lane_obstacle_switcher:
@@ -202,7 +202,7 @@ lane_obstacle_switcher:
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 Detailed documentation is available in `automated_car/docs/`:
 
@@ -214,7 +214,7 @@ Detailed documentation is available in `automated_car/docs/`:
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run all tests
@@ -226,53 +226,24 @@ colcon test-result --verbose
 
 ---
 
-## 🐛 Troubleshooting
-
-<details>
-<summary><b>Sensors not publishing</b></summary>
-
-Ensure you're using headless rendering for GPU sensors:
-```bash
-ros2 launch automated_car_gz demo_lane_sim.launch.py \
-  gz_args:='-r -v 4 -s --headless-rendering'
-```
-</details>
-
-<details>
-<summary><b>Vehicle not visible in Gazebo</b></summary>
-
-The GUI camera might not be positioned correctly. Try zooming out or resetting the view.
-</details>
-
-<details>
-<summary><b>Stale publishers after crash</b></summary>
-
-Clean up orphan processes:
-```bash
-pkill -f "ros2|gz|ruby" 
-```
-</details>
-
----
-
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](automated_car/LICENSE) file for details.
 
 ---
 
-## 👤 Author
+## Author
 
-**Yusuf Baran** - Autonomous Vehicle Control Stack for ROS 2
+**Yusuf BAYKAN** - Autonomous Vehicle Control Stack for ROS 2
 
 ---
 
 <p align="center">
-  <i>Built with ❤️ using ROS 2 Humble and Gazebo Sim 6</i>
+  <i>Built with ROS 2 Humble and Gazebo Sim 6</i>
 </p>
